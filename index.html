@@ -1,14 +1,50 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Bots</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Bots LIFF</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+      background: #111827;
+      color: white;
+    }
+    #status {
+      margin-top: 24px;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
 <body>
-<div style="text-align:center;padding:40px;font-family:sans-serif">
-<h2>Google Bots</h2>
-<p>LIFF connection endpoint</p>
-</div>
+  <h2>Google Bots</h2>
+  <p id="status">กำลังตรวจสอบการเชื่อมต่อ LINE...</p>
+
+  <script>
+    const LIFF_ID = "1655623470-81eDd9kM";
+
+    async function startLIFF() {
+      const status = document.getElementById("status");
+
+      try {
+        await liff.init({ liffId: LIFF_ID });
+
+        if (!liff.isLoggedIn()) {
+          status.textContent = "เปิด LIFF แล้ว แต่ยังไม่ได้เข้าสู่ระบบ LINE";
+          return;
+        }
+
+        status.textContent = "เชื่อมต่อ LIFF สำเร็จ";
+      } catch (error) {
+        status.textContent = "เชื่อมต่อไม่สำเร็จ: " + error.message;
+        console.error(error);
+      }
+    }
+
+    startLIFF();
+  </script>
 </body>
 </html>
