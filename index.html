@@ -32,10 +32,13 @@
       try {
         await liff.init({ liffId: LIFF_ID });
 
-        if (!liff.isLoggedIn()) {
-          status.textContent = "เปิด LIFF แล้ว แต่ยังไม่ได้เข้าสู่ระบบ LINE";
-          return;
-        }
+       if (!liff.isLoggedIn()) {
+    status.textContent = "กำลังเข้าสู่ระบบ LINE...";
+    liff.login({
+        redirectUri: window.location.href
+    });
+    return;
+}
 
         status.textContent = "เชื่อมต่อ LIFF สำเร็จ";
       } catch (error) {
